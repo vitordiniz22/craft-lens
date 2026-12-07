@@ -213,8 +213,9 @@ class Settings extends Model
 
     /**
      * Check whether a given volume is enabled for Lens processing.
+     * Temporary uploads have no volume ID and are never enabled.
      */
-    public function isVolumeEnabled(int $volumeId): bool
+    public function isVolumeEnabled(?int $volumeId): bool
     {
         return in_array($volumeId, $this->getEnabledVolumeIds(), true);
     }
