@@ -363,6 +363,23 @@ class Plugin extends BasePlugin
                 }
             }
         );
+
+        // Inline editing renders cells through a separate event, and Craft's
+        // fallback reads the column name as an Asset property, which Lens
+        // columns aren't. Lens data is read-only, so show the same HTML.
+        Event::on(
+            Asset::class,
+            Element::EVENT_DEFINE_INLINE_ATTRIBUTE_INPUT_HTML,
+            function(DefineAttributeHtmlEvent $event) {
+                /** @var Asset $asset */
+                $asset = $event->sender;
+                $html = AssetTableAttributes::attributeHtml($asset, $event->attribute);
+
+                if ($html !== null) {
+                    $event->html = $html;
+                }
+            }
+        );
     }
 
     private function registerAssetBundle(): void

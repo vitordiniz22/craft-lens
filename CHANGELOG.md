@@ -1,5 +1,9 @@
 # Release Notes for Lens
 
+## Unreleased
+
+- Fixed an error when clicking Edit in the asset index while Lens columns are shown. ([#7](https://github.com/vitordiniz22/craft-lens/issues/7))
+
 ## 1.1.2 - 2026-10-29
 
 - Added the GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna OpenAI models alongside the existing GPT-5.6 and GPT-5.4 models. New installs default to GPT-6 Luna; existing sites keep whatever model they are already set to.
